@@ -6,7 +6,15 @@ from typing import Sequence
 from zoneinfo import ZoneInfo
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
-from mcp.types import Tool, TextContent, ImageContent, EmbeddedResource
+from mcp.types import (
+    INTERNAL_ERROR,
+    INVALID_PARAMS,
+    EmbeddedResource,
+    ErrorData,
+    ImageContent,
+    TextContent,
+    Tool,
+)
 from mcp.shared.exceptions import McpError
 
 from pydantic import BaseModel
@@ -43,14 +51,21 @@ def get_local_tz(local_tz_override: str | None = None) -> ZoneInfo:
     tzinfo = datetime.now().astimezone(tz=None).tzinfo
     if tzinfo is not None:
         return ZoneInfo(str(tzinfo))
-    raise McpError("Could not determine local timezone - tzinfo is None")
+    raise McpError(
+        ErrorData(
+            code=INTERNAL_ERROR,
+            message="Could not determine local timezone - tzinfo is None",
+        )
+    )
 
 
 def get_zoneinfo(timezone_name: str) -> ZoneInfo:
     try:
         return ZoneInfo(timezone_name)
     except Exception as e:
-        raise McpError(f"Invalid timezone: {str(e)}")
+        raise McpError(
+            ErrorData(code=INVALID_PARAMS, message=f"Invalid timezone: {e}")
+        ) from e
 
 
 class TimeServer:
