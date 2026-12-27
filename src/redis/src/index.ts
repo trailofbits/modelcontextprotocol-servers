@@ -37,7 +37,8 @@ const server = new Server(
     {
         name: "redis",
         version: "1.0.0"
-    }
+    },
+    { capabilities: { tools: {} } }
 );
 
 // List available tools
