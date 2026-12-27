@@ -15,14 +15,12 @@ import {
   SetLevelRequestSchema,
   SubscribeRequestSchema,
   Tool,
-  ToolSchema,
   UnsubscribeRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import { zodToJsonSchema } from "zod-to-json-schema";
 
-const ToolInputSchema = ToolSchema.shape.inputSchema;
-type ToolInput = z.infer<typeof ToolInputSchema>;
+type ToolInput = Tool["inputSchema"];
 
 /* Input schemas for tools implemented in this server */
 const EchoSchema = z.object({
@@ -95,6 +93,7 @@ export const createServer = () => {
         resources: { subscribe: true },
         tools: {},
         logging: {},
+        completions: {},
       },
     },
   );
@@ -452,6 +451,9 @@ export const createServer = () => {
         ToolName.SAMPLE_LLM,
         maxTokens,
       );
+      if (result.content.type !== "text") {
+        return { content: [result.content] };
+      }
       return {
         content: [{ type: "text", text: `LLM sampling result: ${result.content.text}` }],
       };
