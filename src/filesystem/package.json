@@ -22,7 +22,7 @@
     "@modelcontextprotocol/sdk": "1.32.0",
     "diff": "^5.2.2",
     "glob": "^14.0.6",
-    "minimatch": "^10.0.1",
+    "minimatch": "^11.0.28",
     "zod": "^3.23.8",
     "zod-to-json-schema": "^3.23.5"
   },
